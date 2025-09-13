@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>💰 Personal Finance Chatbot</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        h1 { color: #222; }
+        #chatbox {
+            width: 60%;
+            height: 400px;
+            border: 1px solid #ccc;
+            margin: auto;
+            padding: 10px;
+            overflow-y: scroll;
+            text-align: left;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+        input {
+            width: 70%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 15px;
+            margin-left: 5px;
+            border-radius: 5px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .chart-btn {
+            margin-top: 20px;
+            background: #2196F3;
+        }
+        .chart-btn:hover {
+            background: #1976D2;
+        }
+    </style>
+</head>
+<body>
+    <h1>💰 Personal Finance Chatbot</h1>
+    <div id="chatbox"></div>
+    <input id="userInput" type="text" placeholder="Type your message..." />
+    <button onclick="sendMessage()">Send</button>
+
+    <!-- Go to chart page -->
+    <br><br>
+    <a href="/chart"><button class="chart-btn">📊 View Expenses</button></a>
+
+    <script>
+        function sendMessage() {
+            let userInput = document.getElementById("userInput").value;
+            if (!userInput) return;
+            
+            let chatbox = document.getElementById("chatbox");
+            chatbox.innerHTML += "<b>You:</b> " + userInput + "<br>";
+
+            fetch("/get", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: userInput })
+            })
+            .then(response => response.json())
+            .then(data => {
+                chatbox.innerHTML += "<b>Bot:</b> " + data.response + "<br>";
+                chatbox.scrollTop = chatbox.scrollHeight;
+            });
+
+            document.getElementById("userInput").value = "";
+        }
+    </script>
+</body>
+</html>
